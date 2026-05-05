@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Payment</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    padding: 20px;
+    background-image: url("paymentphoto.png");
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+h2 {
+    text-align: center;
+}
+
+.item {
+    display: flex;
+    justify-content: space-between;
+    margin: 10px 0;
+}
+
+.total {
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Order Summary</h2>
+    <div id="items"></div>
+    <div class="total" id="total"></div>
+
+    <button onclick="placeOrder()">Pay Now</button>
+</div>
+
+<script>
+let items = JSON.parse(localStorage.getItem("checkoutItems")) || []
+
+let container = document.getElementById("items")
+let total = 0
+
+items.forEach(item => {
+    let price = parseInt(item.price.replace(/[^0-9]/g, ""))
+    let qty = parseInt(item.quantity)
+
+    total += price * qty
+
+    container.innerHTML += `
+        <div class="item">
+            <span>${item.title} (x${qty})</span>
+            <span>$${price * qty}</span>
+        </div>
+    `
+})
+
+document.getElementById("total").innerText = "Total: $" + total
+
+function placeOrder() {
+    alert("✅ Payment Successful!")
+    localStorage.removeItem("checkoutItems")
+    window.location.href = "success.html"
+}
+</script>
+
+</body>
+</html>
